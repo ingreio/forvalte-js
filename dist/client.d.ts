@@ -145,6 +145,14 @@ export declare class ForvalteClient {
         id: string;
         revoked: true;
     }>;
+    /** Registers or updates a customer's name and email (omitted keeps, "" clears). Call at signup/login; it never grants access. */
+    identify(req: {
+        id: string;
+        name?: string;
+        email?: string;
+    }): Promise<{
+        id: string;
+    }>;
     release(customerId: string): Promise<CustomerRelease>;
     refreshLicense(app: string, licenseKey: string): Promise<Omit<IssuedLicense, "licenseKey">>;
     /** Trades a store's one-time purchase evidence for a license. Public: the purchase is the proof. */

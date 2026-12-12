@@ -93,6 +93,11 @@ export class ForvalteClient {
   revokeLicense(id: string) {
     return this.send<{ id: string; revoked: true }>("DELETE", `/v1/licenses/${encodeURIComponent(id)}`);
   }
+  /** Registers or updates a customer's name and email (omitted keeps, "" clears). Call at signup/login; it never grants access. */
+  identify(req: { id: string; name?: string; email?: string }) {
+    const { id, name, email } = req;
+    return this.send<{ id: string }>("PUT", this.c(id), { name, email });
+  }
   release(customerId: string) { return this.send<CustomerRelease>("DELETE", this.c(customerId), undefined, { idem: true }); }
   refreshLicense(app: string, licenseKey: string) { return this.send<Omit<IssuedLicense, "licenseKey">>("POST", this.a(app, "/licenses/refresh"), { licenseKey }, { auth: false }); }
   /** Trades a store's one-time purchase evidence for a license. Public: the purchase is the proof. */
