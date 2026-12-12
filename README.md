@@ -2,10 +2,9 @@
 
 Zero-dependency TypeScript client for the Forvalte billing API: offline license verification, webhook verification and a thin API client.
 
-## Install
+## Install from GitHub
 
 ```sh
-npm install github:ingreio/forvalte-js#v0.1.1
+npm install github:ingreio/forvalte-js#v1.0.0
 ```
 
-v0.1.1 is published on GitHub and the command above is verified. Package registry (npm `@ingreio/forvalte`): not available yet.
