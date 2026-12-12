@@ -1,6 +1,7 @@
 {
-  "name": "@forvalte/sdk",
-  "version": "0.1.0",
+  "name": "@ingreio/forvalte",
+  "version": "0.1.1",
+  "publishConfig": { "access": "public" },
   "description": "Forvalte billing SDK: offline license verification and a thin API client. Zero runtime dependencies.",
   "type": "module",
   "license": "MIT",
