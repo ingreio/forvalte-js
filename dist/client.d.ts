@@ -15,7 +15,7 @@ export declare class ForvalteError extends Error {
     constructor(status: number, code: string, message: string, requestId?: string, nextAction?: string | undefined);
     get retryable(): boolean;
 }
-export type Provider = "stripe" | "apple" | "google" | "microsoft" | "paypal" | (string & {});
+export type Provider = "stripe" | "apple" | "google" | "microsoft" | "paypal" | "polar" | "paddle" | "square" | (string & {});
 export type Status = "trialing" | "active" | "ending" | "grace" | "inactive" | (string & {});
 export interface Link {
     provider: Provider;
@@ -102,7 +102,7 @@ export declare class ForvalteClient {
         offeringId: string;
         quantity?: number;
         email?: string;
-        provider?: "stripe" | "paypal";
+        provider?: "stripe" | "paypal" | "polar" | "paddle" | "square";
     }): Promise<Link>;
     purchaseContext(customerId: string, req: {
         offeringId: string;

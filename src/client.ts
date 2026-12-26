@@ -16,7 +16,7 @@ export class ForvalteError extends Error {
   get retryable(): boolean { return this.status === 0 || this.status === 503 || this.nextAction === "retry"; }
 }
 
-export type Provider = "stripe" | "apple" | "google" | "microsoft" | "paypal" | (string & {});
+export type Provider = "stripe" | "apple" | "google" | "microsoft" | "paypal" | "polar" | "paddle" | "square" | (string & {});
 export type Status = "trialing" | "active" | "ending" | "grace" | "inactive" | (string & {});
 export interface Link { provider: Provider; url: string }
 export interface Entitlement { plan: string; status: Status; capacity: number; subscriptions: Array<{ id: string } & Record<string, unknown>>; [k: string]: unknown }
@@ -69,7 +69,7 @@ export class ForvalteClient {
 
   offerings() { return this.send<{ offerings: Offering[] }>("GET", "/v1/offerings"); }
   entitlement(customerId: string) { return this.send<Entitlement>("GET", this.c(customerId, "/entitlement")); }
-  checkout(customerId: string, req: { offeringId: string; quantity?: number; email?: string; provider?: "stripe" | "paypal" }) { return this.send<Link>("POST", this.c(customerId, "/checkout"), req, { idem: true }); }
+  checkout(customerId: string, req: { offeringId: string; quantity?: number; email?: string; provider?: "stripe" | "paypal" | "polar" | "paddle" | "square" }) { return this.send<Link>("POST", this.c(customerId, "/checkout"), req, { idem: true }); }
   purchaseContext(customerId: string, req: { offeringId: string; provider: "apple" | "google" | "microsoft"; quantity?: number }) { return this.send<PurchaseContext>("POST", this.c(customerId, "/purchase-contexts"), req, { idem: true }); }
   /** Pass a key derived from the evidence so a retried submit replays instead of re-running. Microsoft evidence goes to its transactions endpoint. */
   submitPurchase(customerId: string, req: { purchaseContextId?: string; evidence: StoreEvidence; trackingId?: string }, idempotencyKey: string) {

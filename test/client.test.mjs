@@ -30,6 +30,19 @@ test("customer id is URL-escaped", async () => {
   await mk(m).entitlement("a/b c?d#e");
   assert.equal(m.calls[0].url, "https://f.test/v1/customers/a%2Fb%20c%3Fd%23e/entitlement");
 });
+test("checkout accepts polar and paddle providers", async () => {
+  const m = mock(200, {});
+  const c = mk(m);
+  await c.checkout("c", { offeringId: "o", provider: "polar" });
+  await c.checkout("c", { offeringId: "o", provider: "paddle" });
+  assert.deepEqual(m.calls.map((x) => JSON.parse(x.body).provider), ["polar", "paddle"]);
+});
+test("checkout accepts the square provider", async () => {
+  const m = mock(200, {});
+  const c = mk(m);
+  await c.checkout("c", { offeringId: "o", provider: "square" });
+  assert.equal(JSON.parse(m.calls[0].body).provider, "square");
+});
 test("POST/PUT bodies, methods and idempotency keys", async () => {
   const m = mock(200, {});
   const c = mk(m);
